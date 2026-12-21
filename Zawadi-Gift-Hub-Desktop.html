@@ -1496,6 +1496,11 @@
         .qa.locked { opacity: .5; }
         .qa.locked i { color: var(--muted-2) !important; }
         .conn-hidden-top { display: none; } /* the live status now sits bottom-right (#connFloat) */
+        /* stock categories: one row, scrolls sideways */
+        #stockCats { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: var(--border) transparent; -webkit-overflow-scrolling: touch; }
+        #stockCats::-webkit-scrollbar { height: 6px; }
+        #stockCats::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+        #stockCats .chip { flex-shrink: 0; }
     </style>
 </head>
 
@@ -4714,6 +4719,13 @@
             document.querySelectorAll('#stockChips .chip').forEach(x => x.classList.toggle('active', x === c));
             renderStock();
         });
+        // mouse wheel scrolls the category row sideways
+        $('stockCats').addEventListener('wheel', e => {
+            const el = e.currentTarget;
+            if (el.scrollWidth <= el.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+            e.preventDefault();
+            el.scrollLeft += e.deltaY;
+        }, { passive: false });
         $('stockCats').addEventListener('click', e => {
             const c = e.target.closest('.chip');
             if (!c) return;
