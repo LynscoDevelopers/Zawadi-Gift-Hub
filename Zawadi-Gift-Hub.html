@@ -3204,6 +3204,15 @@
         .hero .locked-val { color: inherit; opacity: .85; font-size: 20px; }
         .qa.locked { opacity: .5; }
         .qa.locked i { color: var(--muted-2) !important; }
+        .conn-corner {
+            position: fixed;
+            right: 10px;
+            bottom: calc(var(--nav-h) + var(--safe-bottom) + 8px);
+            z-index: 45;
+            background: var(--surface);
+            box-shadow: var(--shadow-md);
+            pointer-events: none;
+        }
     </style>
 </head>
 
@@ -3325,10 +3334,6 @@
                 <h1 id="hdrTitle">Home</h1>
                 <p id="hdrSub">Loading…</p>
             </div>
-            <span class="conn" id="conn">
-                <span class="dot"></span>
-                <span id="connText">…</span>
-            </span>
             <button class="hdr-btn plain" id="hdrAction" style="display:none;" aria-label="Action">
                 <i class="fa-solid fa-plus"></i>
             </button>
@@ -4037,6 +4042,12 @@
                 <span>More</span>
             </button>
         </nav>
+
+        <!-- live status, pinned to the bottom-right corner -->
+        <span class="conn conn-corner" id="conn">
+            <span class="dot"></span>
+            <span id="connText">…</span>
+        </span>
     </div>
 
     <!-- MORE -->

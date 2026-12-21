@@ -164,8 +164,9 @@
              recoloured to this app's palette) --- */
         .fb-float {
             position: fixed;
-            bottom: 76px; right: 14px;
+            bottom: 10px; right: 10px;
             z-index: 200;
+            pointer-events: none;
             box-shadow: var(--shadow-md);
         }
         .fb-float.hidden { display: none; }
@@ -1494,6 +1495,7 @@
         .hero .locked-val { color: inherit; opacity: .85; font-size: 20px; }
         .qa.locked { opacity: .5; }
         .qa.locked i { color: var(--muted-2) !important; }
+        .conn-hidden-top { display: none; } /* the live status now sits bottom-right (#connFloat) */
     </style>
 </head>
 
@@ -1649,7 +1651,7 @@
                     <h1 id="topTitle">Home</h1>
                     <p id="topSub">Loading…</p>
                 </div>
-                <span class="conn" id="conn">
+                <span class="conn conn-hidden-top" id="conn">
                     <span class="dot"></span>
                     <span id="connText">…</span>
                 </span>
