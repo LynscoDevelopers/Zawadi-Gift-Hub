@@ -1,0 +1,19 @@
+{
+  "id": "zawadi-gift-hub",
+  "name": "Zawadi Gift Hub",
+  "short_name": "Zawadi",
+  "description": "Stock, sales, credit and VAT for Kenyan gift shops",
+  "start_url": "./Zawadi-Gift-Hub.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#6b1f5c",
+  "theme_color": "#6b1f5c",
+  "lang": "en-KE",
+  "categories": ["business", "productivity", "finance"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

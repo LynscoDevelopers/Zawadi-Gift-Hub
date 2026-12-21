@@ -5,6 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#6b1f5c">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <meta name="application-name" content="Zawadi Gift Hub">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3213,6 +3216,7 @@
             box-shadow: var(--shadow-md);
             pointer-events: none;
         }
+        @media (display-mode: standalone) { .install-row { display: none !important; } }
     </style>
 </head>
 
@@ -3936,10 +3940,10 @@
                         <div class="section-title">
                             <h2 style="color:var(--red-text);">This device</h2>
                         </div>
-                        <div class="set-row">
+                        <div class="set-row install-row">
                             <div class="set-row-body">
                                 <div class="set-row-title">Install this app</div>
-                                <div class="set-row-hint">Add it to your home screen</div>
+                                <div class="set-row-hint">Install it as an app on this phone</div>
                             </div>
                             <button class="btn btn-primary btn-sm" onclick="window.triggerPWAInstall()">
                                 <i class="fa-solid fa-download"></i> Install
@@ -5136,11 +5140,11 @@
                     <i class="fa-solid fa-chevron-right" style="color:var(--muted-2);"></i>
                 </button>`).join('');
             $('moreList').innerHTML = rows + binMenuRow() + `
-                <button class="contact-card" style="text-align:left;" onclick="window.triggerPWAInstall();">
+                <button class="contact-card install-row" style="text-align:left;" onclick="window.triggerPWAInstall();">
                     <div class="feed-icon"><i class="fa-solid fa-download"></i></div>
                     <div class="contact-body">
                         <div class="contact-name">Install app</div>
-                        <div class="contact-meta">Add Zawadi Gift Hub to your home screen</div>
+                        <div class="contact-meta">Install Zawadi Gift Hub as an app on this phone</div>
                     </div>
                     <i class="fa-solid fa-chevron-right" style="color:var(--muted-2);"></i>
                 </button>
@@ -9216,55 +9220,6 @@
         // ============================================================
         // PWA
         // ============================================================
-        function makePWAIcon(size) {
-            // Gift-box mark: plum tile, gold box, berry ribbon
-            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#6b1f5c"/><rect x="120" y="228" width="272" height="188" rx="18" fill="#d9a020"/><rect x="100" y="180" width="312" height="66" rx="16" fill="#f0c04a"/><rect x="232" y="180" width="48" height="236" fill="#c2255c"/><path d="M256 180C230 120 160 108 160 146c0 30 56 34 96 34zM256 180c26-60 96-72 96-34 0 30-56 34-96 34z" fill="none" stroke="#c2255c" stroke-width="22" stroke-linejoin="round"/></svg>`;
-            return 'data:image/svg+xml;base64,' + btoa(svg);
-        }
-
-        const PWA_MANIFEST = {
-            name: 'Zawadi Gift Hub',
-            short_name: 'Zawadi Gift Hub',
-            description: 'Stock, sales, credit and VAT for Kenyan gift shops',
-            start_url: '.',
-            scope: '.',
-            display: 'standalone',
-            orientation: 'portrait',
-            background_color: '#6b1f5c',
-            theme_color: '#6b1f5c',
-            lang: 'en-KE',
-            categories: ['business', 'productivity', 'finance'],
-            icons: [
-                { src: makePWAIcon(192), sizes: '192x192', type: 'image/svg+xml', purpose: 'any' },
-                { src: makePWAIcon(512), sizes: '512x512', type: 'image/svg+xml', purpose: 'any' },
-                { src: makePWAIcon(512), sizes: '512x512', type: 'image/svg+xml', purpose: 'maskable' }
-            ]
-        };
-
-        try {
-            const blob = new Blob([JSON.stringify(PWA_MANIFEST)], { type: 'application/manifest+json' });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement('link');
-            link.rel = 'manifest';
-            link.href = url;
-            document.head.appendChild(link);
-        } catch (e) {
-            console.warn('[PWA] manifest inject failed', e);
-        }
-
-        try {
-            const iconLink = document.createElement('link');
-            iconLink.rel = 'apple-touch-icon';
-            iconLink.href = makePWAIcon(180);
-            document.head.appendChild(iconLink);
-
-            const favLink = document.createElement('link');
-            favLink.rel = 'icon';
-            favLink.type = 'image/svg+xml';
-            favLink.href = makePWAIcon(32);
-            document.head.appendChild(favLink);
-        } catch (e) { }
-
         let swRegistration = null;
         let refreshing = false;
 
@@ -9349,7 +9304,7 @@
             } else if (isStandalone()) {
                 toast('Already installed.', 'ok');
             } else {
-                toast('Open the browser menu and choose Install app.', '');
+                toast('Open the browser menu (⋮) and tap Install app.', '');
             }
         };
 
