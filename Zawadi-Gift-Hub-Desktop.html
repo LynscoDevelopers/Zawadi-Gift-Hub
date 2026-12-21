@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#6b1f5c">
+    <meta name="theme-color" content="#0b5cad">
     <meta name="application-name" content="Zawadi Gift Hub">
     <title>Zawadi Gift Hub · Desktop</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -13,18 +13,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #f8f0f5;
+            --bg: #eef5fc;
             --surface: #ffffff;
-            --surface-2: #fcf6fa;
-            --text: #2b1530;
-            --muted: #76606f;
-            --muted-2: #a68fa0;
-            --border: #e8d4e0;
-            --border-2: #f2e6ee;
-            --primary: #6b1f5c;
-            --primary-press: #8a3079;
-            --accent: #c2255c;
-            --amber: #d9a020;
+            --surface-2: #f5f9fe;
+            --text: #0f2236;
+            --muted: #586a80;
+            --muted-2: #8fa1b8;
+            --border: #d3e1f0;
+            --border-2: #e4edf7;
+            --primary: #0b5cad;
+            --primary-press: #1a73d6;
+            --accent: #0287c9;
+            --amber: #38b6f5;
             --amber-bg: #faf0d0;
             --amber-text: #6b4a05;
             --green: #0d8a4b;
@@ -36,17 +36,17 @@
             --red: #c62828;
             --red-bg: #fbdede;
             --red-text: #8c1b1b;
-            --blue: #8a4f9e;
-            --blue-bg: #efe2f3;
-            --blue-text: #5a2a6e;
-            --purple: #5e5591;
-            --purple-bg: #e5e2f1;
-            --purple-text: #443b78;
-            --teal-bg: #d3ece9;
-            --teal-text: #0d5f58;
-            --shadow-sm: 0 1px 2px 0 rgb(43 21 48 / 0.08);
-            --shadow-md: 0 4px 12px -2px rgb(43 21 48 / 0.16);
-            --shadow-lg: 0 20px 50px -12px rgb(43 21 48 / 0.42);
+            --blue: #1a73e8;
+            --blue-bg: #e1edfd;
+            --blue-text: #0b4a99;
+            --purple: #3b5fc4;
+            --purple-bg: #e3eafa;
+            --purple-text: #243f8f;
+            --teal-bg: #d3eef9;
+            --teal-text: #0b5f7a;
+            --shadow-sm: 0 1px 2px 0 rgb(11 34 64 / 0.08);
+            --shadow-md: 0 4px 12px -2px rgb(11 34 64 / 0.16);
+            --shadow-lg: 0 20px 50px -12px rgb(11 34 64 / 0.42);
             --font-body: 'Nunito', 'Barlow', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
             --font-figure: 'Barlow Condensed', 'Arial Narrow', 'Roboto Condensed', 'Barlow', sans-serif;
             --nav-w: 68px;
@@ -662,7 +662,7 @@
             font-weight: 800; color: #fff; font-size: 13px;
             letter-spacing: -0.3px; flex-shrink: 0;
         }
-        .contact-avatar.client { background: linear-gradient(135deg, #3b82f6, #6366f1); }
+        .contact-avatar.client { background: linear-gradient(135deg, #3b82f6, #2563eb); }
         .contact-avatar.supplier { background: linear-gradient(135deg, #f59e0b, #f97316); }
         .contact-body { flex: 1; min-width: 0; }
         .contact-name { font-size: 15px; font-weight: 800; letter-spacing: -0.15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -686,7 +686,7 @@
         /* --- Member rows --- */
         .member-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px dashed var(--border); }
         .member-row:last-child { border-bottom: none; }
-        .member-avatar { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; flex-shrink: 0; }
+        .member-avatar { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, #2563eb, #0ea5e9); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; flex-shrink: 0; }
         .member-avatar.owner { background: linear-gradient(135deg, #f59e0b, #ef4444); }
         .member-body { flex: 1; min-width: 0; }
         .member-name { font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -732,8 +732,8 @@
         .btn-block { width: 100%; }
         .btn-ghost { background: transparent; border-color: var(--border); }
         .btn-ghost:hover { background: var(--surface-2); }
-        .btn-amber { background: var(--amber); border-color: var(--amber); color: #2b1530; font-weight: 800; }
-        .btn-amber:hover { background: #a97812; }
+        .btn-amber { background: var(--amber); border-color: var(--amber); color: #0f2236; font-weight: 800; }
+        .btn-amber:hover { background: #1e96d8; }
 
         /* --- Badges / tags --- */
         .tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 700; background: #e9ebed; color: var(--muted); white-space: nowrap; }
@@ -1017,7 +1017,7 @@
         /* --- Auth screen (desktop) --- */
         .auth {
             position: fixed; inset: 0; z-index: 500;
-            background: #6b1f5c;
+            background: #0b5cad;
             display: flex; align-items: center; justify-content: center;
             padding: 24px;
             overflow: hidden;
@@ -1035,7 +1035,7 @@
             z-index: 1;
         }
         .auth-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
-        .auth-brand-icon { width: 42px; height: 42px; border-radius: 12px; background: var(--amber); color: #2b1530; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+        .auth-brand-icon { width: 42px; height: 42px; border-radius: 12px; background: var(--amber); color: #0f2236; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
         .auth-brand h1 { font-family: var(--font-figure); font-size: 24px; font-weight: 700; }
         .auth-brand p { font-size: 13px; color: var(--muted); margin-top: 2px; }
 
@@ -1080,7 +1080,7 @@
 
         /* --- Auth redesign: two panels, compact two-column sign-up, never scrolls --- */
         .auth-card { display: grid; grid-template-columns: 300px minmax(0, 1fr); max-width: 860px; padding: 0; overflow: hidden; max-height: calc(100vh - 48px); }
-        .auth-side { background: #2b1530; color: #fff; padding: 32px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; border-right: 4px solid var(--amber); }
+        .auth-side { background: #0f2236; color: #fff; padding: 32px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; border-right: 4px solid var(--amber); }
         .auth-side .auth-brand { margin-bottom: 0; align-items: flex-start; }
         .auth-side .auth-brand h1 { color: #fff; }
         .auth-side .auth-brand p { color: rgba(255,255,255,.7); }
@@ -1109,15 +1109,15 @@
 
 
         /* --- Auth polish --- */
-        .auth { background: radial-gradient(900px 600px at 15% 10%, #14597b 0%, transparent 60%), radial-gradient(700px 500px at 90% 95%, #c2255c 0%, transparent 55%), #6b1f5c; }
+        .auth { background: radial-gradient(900px 600px at 15% 10%, #14597b 0%, transparent 60%), radial-gradient(700px 500px at 90% 95%, #0287c9 0%, transparent 55%), #0b5cad; }
         .auth::after { content: ''; position: absolute; right: -160px; bottom: -160px; width: 520px; height: 520px; border-radius: 50%; border: 2px solid rgba(255,255,255,.07); box-shadow: 0 0 0 60px rgba(255,255,255,.03), 0 0 0 120px rgba(255,255,255,.02); z-index: 0; }
         .auth-card { box-shadow: 0 30px 80px -20px rgba(0,0,0,.55); animation: authIn .35s ease-out; }
         @keyframes authIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-        .auth-side { background: linear-gradient(165deg, #8a3079 0%, #2b1530 70%); position: relative; overflow: hidden; }
-        .auth-side::after { content: ''; position: absolute; width: 220px; height: 220px; right: -70px; bottom: -70px; border-radius: 50% 0 50% 50%; transform: rotate(-45deg); background: rgba(224,138,46,.16); }
+        .auth-side { background: linear-gradient(165deg, #1a73d6 0%, #0f2236 70%); position: relative; overflow: hidden; }
+        .auth-side::after { content: ''; position: absolute; width: 220px; height: 220px; right: -70px; bottom: -70px; border-radius: 50% 0 50% 50%; transform: rotate(-45deg); background: rgba(56,182,245,.16); }
         .auth-headline { font-family: var(--font-figure); font-size: 27px; line-height: 1.15; font-weight: 700; letter-spacing: .1px; position: relative; z-index: 1; }
         .auth-feats { position: relative; z-index: 1; }
-        .auth-feats i { background: rgba(224,138,46,.18); border-radius: 8px; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; margin-top: 0; flex-shrink: 0; }
+        .auth-feats i { background: rgba(56,182,245,.18); border-radius: 8px; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; margin-top: 0; flex-shrink: 0; }
         .auth-title { font-family: var(--font-figure); font-size: 26px; font-weight: 700; margin-bottom: 12px; }
         .auth-tabs { background: #eef3f7; }
         .auth-tab:hover:not(.active) { color: var(--text); }
@@ -1445,7 +1445,7 @@
             width: 42px; height: 42px; border-radius: 50%; border: 0; flex: none;
             background: rgba(255,255,255,.14); color: #fff; font-size: 16px; cursor: pointer;
         }
-        .scan-ic.on { background: #f5c542; color: #2b1530; }
+        .scan-ic.on { background: #7dd3fc; color: #0f2236; }
         .scan-stage { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #000; }
         .scan-stage video { width: 100%; height: 100%; object-fit: cover; display: block; }
         .scan-frame {
@@ -2964,15 +2964,15 @@
             <div class="modal-body">
                 <div style="display:flex;flex-direction:column;gap:14px;">
                     <div style="display:flex;gap:12px;align-items:flex-start;">
-                        <div style="width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;">1</div>
+                        <div style="width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;">1</div>
                         <div style="font-size:13px;line-height:1.5;padding-top:4px;">Tap the <strong>Share</strong> button at the bottom of Safari (the <i class="fa-solid fa-arrow-up-from-bracket"></i> icon).</div>
                     </div>
                     <div style="display:flex;gap:12px;align-items:flex-start;">
-                        <div style="width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;">2</div>
+                        <div style="width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;">2</div>
                         <div style="font-size:13px;line-height:1.5;padding-top:4px;">Scroll down and tap <strong>Add to Home Screen</strong> <i class="fa-solid fa-square-plus"></i></div>
                     </div>
                     <div style="display:flex;gap:12px;align-items:flex-start;">
-                        <div style="width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;">3</div>
+                        <div style="width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;">3</div>
                         <div style="font-size:13px;line-height:1.5;padding-top:4px;">Tap <strong>Add</strong> in the top-right corner. Zawadi Gift Hub will appear on your home screen.</div>
                     </div>
                 </div>
@@ -4697,11 +4697,11 @@
             const area = line + ` L ${(W - P).toFixed(2)} ${H} L ${P} ${H} Z`;
             svg.innerHTML = `
                 <defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#d9a020" stop-opacity="0.55"/>
-                    <stop offset="100%" stop-color="#d9a020" stop-opacity="0"/>
+                    <stop offset="0%" stop-color="#38b6f5" stop-opacity="0.55"/>
+                    <stop offset="100%" stop-color="#38b6f5" stop-opacity="0"/>
                 </linearGradient></defs>
                 <path d="${area}" fill="url(#hg)"/>
-                <path d="${line}" fill="none" stroke="#d9a020" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+                <path d="${line}" fill="none" stroke="#38b6f5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
         }
 
         // ============================================================
@@ -7754,7 +7754,7 @@
         // ============================================================
         function makePWAIcon(size) {
             // Gift-box mark: plum tile, gold box, berry ribbon
-            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#6b1f5c"/><rect x="120" y="228" width="272" height="188" rx="18" fill="#d9a020"/><rect x="100" y="180" width="312" height="66" rx="16" fill="#f0c04a"/><rect x="232" y="180" width="48" height="236" fill="#c2255c"/><path d="M256 180C230 120 160 108 160 146c0 30 56 34 96 34zM256 180c26-60 96-72 96-34 0 30-56 34-96 34z" fill="none" stroke="#c2255c" stroke-width="22" stroke-linejoin="round"/></svg>`;
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0b5cad"/><rect x="120" y="228" width="272" height="188" rx="18" fill="#e3f1fd"/><rect x="100" y="180" width="312" height="66" rx="16" fill="#ffffff"/><rect x="232" y="180" width="48" height="236" fill="#0b5cad"/><path d="M256 180C230 120 160 108 160 146c0 30 56 34 96 34zM256 180c26-60 96-72 96-34 0 30-56 34-96 34z" fill="none" stroke="#0b5cad" stroke-width="22" stroke-linejoin="round"/></svg>`;
             return 'data:image/svg+xml;base64,' + btoa(svg);
         }
 
@@ -7766,8 +7766,8 @@
             scope: '.',
             display: 'standalone',
             orientation: 'portrait',
-            background_color: '#6b1f5c',
-            theme_color: '#6b1f5c',
+            background_color: '#0b5cad',
+            theme_color: '#0b5cad',
             lang: 'en-KE',
             categories: ['business', 'productivity', 'finance'],
             icons: [
