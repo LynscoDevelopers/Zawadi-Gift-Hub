@@ -3198,6 +3198,12 @@
         .member-action-btn.reports-off { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
         .bin-sec { margin-bottom: 18px; }
         .bin-sec h3 { font-size: 13px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+
+        /* locked dashboard items: same layout for everyone */
+        .locked-val { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--muted); font-family: var(--font-body); }
+        .hero .locked-val { color: inherit; opacity: .85; font-size: 20px; }
+        .qa.locked { opacity: .5; }
+        .qa.locked i { color: var(--muted-2) !important; }
     </style>
 </head>
 
@@ -4703,6 +4709,7 @@
             carton: { label: 'Carton', one: 'carton', many: 'cartons', dec: false },
             m: { label: 'Metre (ribbon, fabric)', one: 'm', many: 'm', dec: true },
             kg: { label: 'Kilogram (loose sweets)', one: 'kg', many: 'kg', dec: true },
+            ml: { label: 'Millilitre (perfume refill, oils)', one: 'ml', many: 'ml', dec: true },
             trip: { label: 'Delivery or service', one: 'job', many: 'jobs', dec: false }
         };
 
@@ -6055,46 +6062,50 @@
                 hd.innerHTML = `<i class="fa-solid fa-arrow-trend-${up ? 'up' : 'down'}"></i><span>${(up ? '+' : '') + pct.toFixed(1)}%</span><span style="opacity:.75;font-weight:600;">vs previous period</span>`;
             }
 
-            // KPI tiles depend on what the role may see
+            const canSum = hasReportAccess();
+            // Same dashboard for everyone: restricted figures are locked, never removed.
+            if (!canSum) {
+                $('kpiRevenue').innerHTML = '<span class="locked-val"><i class="fa-solid fa-lock"></i> Restricted</span>';
+                hd.className = 'hero-delta up';
+                hd.innerHTML = '<i class="fa-solid fa-lock"></i><span>Ask the owner for report access</span>';
+            }
             const tiles = [];
-            tiles.push(kpiTile('blue', 'fa-receipt', 'Receipts', num(curr.length, 0), b.all ? '' : deltaHtml(pctDelta(curr.length, prev.length))));
-            if (roleCan('canReports')) {
+            const tile = (ok, tone, icon, label, build) => tiles.push(ok ? build() : kpiTile(tone, icon, label, '<span class="locked-val"><i class="fa-solid fa-lock"></i> Restricted</span>', '<div class="mini-sub">No access</div>'));
+            tile(true, 'blue', 'fa-receipt', 'Receipts', () => kpiTile('blue', 'fa-receipt', 'Receipts', num(curr.length, 0), b.all ? '' : deltaHtml(pctDelta(curr.length, prev.length))));
+            tile(canSum, 'green', 'fa-coins', 'Gross profit', () => {
                 const costed = curr.filter(s => s.cogs != null);
                 const profit = costed.reduce((a, s) => a + (s.net + saleDiscountNet(s) - s.cogs), 0);
                 const netRev = costed.reduce((a, s) => a + s.net + saleDiscountNet(s), 0);
-                tiles.push(kpiTile('green', 'fa-coins', 'Gross profit', kshShort(profit),
-                    `<div class="mini-sub">${netRev > 0 ? (profit / netRev * 100).toFixed(0) + '% margin' : 'Add buying prices'}</div>`));
-            }
-            if (roleCan('canReceivePayments')) {
+                return kpiTile('green', 'fa-coins', 'Gross profit', kshShort(profit),
+                    `<div class="mini-sub">${netRev > 0 ? (profit / netRev * 100).toFixed(0) + '% margin' : 'Add buying prices'}</div>`);
+            });
+            tile(canSum && roleCan('canReceivePayments'), 'orange', 'fa-hand-holding-dollar', 'Owed to you', () => {
                 const owed = debtorRows();
                 const owedTotal = owed.reduce((a, r) => a + r.balance, 0);
                 const overdue = owed.filter(r => r.days > (Number(settings.creditDays) || 30)).length;
-                tiles.push(kpiTile('orange', 'fa-hand-holding-dollar', 'Owed to you', kshShort(owedTotal),
-                    `<div class="mini-sub">${owed.length} customer${owed.length === 1 ? '' : 's'}${overdue ? ' · ' + overdue + ' overdue' : ''}</div>`));
-            }
-            if (roleCan('canPaySuppliers')) {
+                return kpiTile('orange', 'fa-hand-holding-dollar', 'Owed to you', kshShort(owedTotal),
+                    `<div class="mini-sub">${owed.length} customer${owed.length === 1 ? '' : 's'}${overdue ? ' · ' + overdue + ' overdue' : ''}</div>`);
+            });
+            tile(canSum && roleCan('canPaySuppliers'), 'purple', 'fa-truck-ramp-box', 'You owe suppliers', () => {
                 const owe = creditorRows();
-                tiles.push(kpiTile('purple', 'fa-truck-ramp-box', 'You owe suppliers', kshShort(owe.reduce((a, r) => a + r.balance, 0)),
-                    `<div class="mini-sub">${owe.length} supplier${owe.length === 1 ? '' : 's'}</div>`));
-            }
-            if (roleCan('canSeeCost')) {
+                return kpiTile('purple', 'fa-truck-ramp-box', 'You owe suppliers', kshShort(owe.reduce((a, r) => a + r.balance, 0)),
+                    `<div class="mini-sub">${owe.length} supplier${owe.length === 1 ? '' : 's'}</div>`);
+            });
+            tile(canSum && roleCan('canSeeCost'), 'teal', 'fa-warehouse', 'Stock at cost', () => {
                 const val = shopItems().reduce((a, i) => a + Math.max(0, i.available) * (i.cost || 0), 0);
-                tiles.push(kpiTile('teal', 'fa-warehouse', 'Stock at cost', kshShort(val),
-                    `<div class="mini-sub">${shopItems().length} items</div>`));
-            }
-            if (roleCan('canExpenses')) {
+                return kpiTile('teal', 'fa-warehouse', 'Stock at cost', kshShort(val), `<div class="mini-sub">${shopItems().length} items</div>`);
+            });
+            tile(canSum && roleCan('canExpenses'), 'red', 'fa-receipt', 'Expenses', () => {
                 const dsc = discountStats(curr).net;
                 const ex = expenses.filter(x => inRange(x.date, b.from, b.to)).reduce((a, x) => a + x.amount, 0) + dsc;
-                tiles.push(kpiTile('red', 'fa-receipt', 'Expenses', kshShort(ex), dsc > 0 ? `<div class="mini-sub">incl. ${kshShort(dsc)} discounts</div>` : ''));
-            }
-            const canSum = hasReportAccess();
-            setHtml('homeKpis', canSum ? tiles.join('') : '');
-            [$('kpiRevenue') && $('kpiRevenue').closest('.hero'), $('homeKpis'), $('homeKpis') && $('homeKpis').closest('.dash-grid'), $('homeRangeChips')]
-                .forEach(el => { if (el) el.style.display = canSum ? '' : 'none'; });
+                return kpiTile('red', 'fa-receipt', 'Expenses', kshShort(ex), dsc > 0 ? `<div class="mini-sub">incl. ${kshShort(dsc)} discounts</div>` : '');
+            });
+            setHtml('homeKpis', tiles.join(''));
 
             // Quick actions
             const qa = [];
-            const add = (perm, tone, icon, label, fn) => { if (perm) qa.push(`<button class="qa ${tone}" onclick="${fn}"><i class="fa-solid ${icon}"></i><span>${label}</span></button>`); };
+            const add = (perm, tone, icon, label, fn) => qa.push(perm ? `<button class="qa ${tone}" onclick="${fn}"><i class="fa-solid ${icon}"></i><span>${label}</span></button>` : `<button class="qa ${tone} locked" onclick="window.homeLocked(${jsq(label)})" aria-disabled="true"><i class="fa-solid fa-lock"></i><span>${label}</span></button>`);
+            window.homeLocked = label => toast(label === 'Reports' ? 'Reports are only for people the owner has given access to.' : `${label} is not available to your role.`, 'err');
             add(roleCan('canCheckout'), 'tone-green', 'fa-cash-register', 'Sell', "window.switchTab('sell')");
             add(roleCan('canAddItems'), '', 'fa-plus', 'Add item', 'window.openItemSheet()');
             add(roleCan('canRestock'), 'tone-orange', 'fa-truck-ramp-box', 'Receive stock', "window.switchTab('replenish')");
@@ -6108,7 +6119,7 @@
             // Sparkline
             const dayMap = new Map();
             curr.forEach(s => { const k = s.date.slice(0, 10); dayMap.set(k, (dayMap.get(k) || 0) + s.total); });
-            drawSpark([...dayMap.entries()].sort((a, c) => a[0].localeCompare(c[0])).slice(-30).map(x => x[1]));
+            drawSpark(!canSum ? [] : [...dayMap.entries()].sort((a, c) => a[0].localeCompare(c[0])).slice(-30).map(x => x[1]));
 
             // Owed to you
             const owedSec = $('homeOwedSec');
@@ -6698,7 +6709,7 @@
             ['Chocolate Box Small', 'Chocolates, Sweets & Treats', 'box'], ['Chocolate Box Large', 'Chocolates, Sweets & Treats', 'box'], ['Ferrero Rocher Box', 'Chocolates, Sweets & Treats', 'box'],
             ['Chocolate Bar (Assorted)', 'Chocolates, Sweets & Treats', 'pc'], ['Heart Shaped Chocolate Box', 'Chocolates, Sweets & Treats', 'box'], ['Biscuit Tin Gift', 'Chocolates, Sweets & Treats', 'pc'],
             ['Sweets Jar Assorted', 'Chocolates, Sweets & Treats', 'pc'], ['Loose Sweets (by kg)', 'Chocolates, Sweets & Treats', 'kg'], ['Gift Cookies Box', 'Chocolates, Sweets & Treats', 'box'],
-            ['Mini Cake Gift', 'Chocolates, Sweets & Treats', 'pc'], ['Perfume for Women', 'Perfumes & Body Care', 'bottle'], ['Perfume for Men', 'Perfumes & Body Care', 'bottle'],
+            ['Mini Cake Gift', 'Chocolates, Sweets & Treats', 'pc'], ['Perfume for Women', 'Perfumes & Body Care', 'bottle'], ['Perfume for Men', 'Perfumes & Body Care', 'bottle'], ['Perfume Refill (per ml)', 'Perfumes & Body Care', 'ml'],
             ['Body Spray', 'Perfumes & Body Care', 'bottle'], ['Body Lotion Gift Set', 'Perfumes & Body Care', 'set'], ['Shower Gel Gift Set', 'Perfumes & Body Care', 'set'],
             ['Lip Balm', 'Perfumes & Body Care', 'pc'], ['Hand Cream', 'Perfumes & Body Care', 'pc'], ['Bath Salts', 'Perfumes & Body Care', 'pc'],
             ['Makeup Gift Set', 'Perfumes & Body Care', 'set'], ['Body Mist Set', 'Perfumes & Body Care', 'set'], ['Necklace', 'Jewellery & Watches', 'pc'],
@@ -6920,10 +6931,10 @@
                             </div>
                         </div>
                         <div class="ci-qty">
-                            <button onclick="window.cartQty(${idx}, -1)" aria-label="Less"><i class="fa-solid fa-minus"></i></button>
+                            <button onclick="window.cartQty(${idx}, -${u.one === 'ml' ? 10 : 1})" aria-label="Less"><i class="fa-solid fa-minus"></i></button>
                             <input type="number" inputmode="decimal" value="${line.qty}" min="0" ${cap} step="${u.dec ? 'any' : '1'}"
                                 onchange="window.cartSetQty(${idx}, this.value)" aria-label="Quantity">
-                            <button onclick="window.cartQty(${idx}, 1)" aria-label="More"><i class="fa-solid fa-plus"></i></button>
+                            <button onclick="window.cartQty(${idx}, ${u.one === 'ml' ? 10 : 1})" aria-label="More"><i class="fa-solid fa-plus"></i></button>
                         </div>
                         <div class="ci-total">${ksh(total)}</div>
                     </div>`;
@@ -7584,7 +7595,7 @@
                 if (day !== lastDay) {
                     lastDay = day;
                     const dayTotal = list.filter(x => x.date.startsWith(day) && x.status !== 'void').reduce((a, x) => a + x.total, 0);
-                    html += `<div class="date-head"><span>${esc(dayHeading(day))}</span><span>${hasReportAccess() ? kshShort(dayTotal) : ''}</span></div>`;
+                    html += `<div class="date-head"><span>${esc(dayHeading(day))}</span><span>${hasReportAccess() ? kshShort(dayTotal) : '<i class="fa-solid fa-lock"></i>'}</span></div>`;
                 }
                 const isVoid = s.status === 'void';
                 const tags = [];
