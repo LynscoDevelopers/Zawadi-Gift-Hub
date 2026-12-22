@@ -2284,11 +2284,11 @@
                                 <div class="card-title" style="color:var(--red-text);">This device</div>
                                 <div class="set-row">
                                     <div class="set-row-body">
-                                        <div class="set-row-title">Install this app</div>
-                                        <div class="set-row-hint">Add it to your home screen</div>
+                                        <div class="set-row-title">Scan to install</div>
+                                        <div class="set-row-hint">Get the mobile version on your phone</div>
                                     </div>
                                     <button class="btn btn-primary btn-sm" onclick="window.triggerPWAInstall()">
-                                        <i class="fa-solid fa-download"></i> Install
+                                        <i class="fa-solid fa-qrcode"></i> Show code
                                     </button>
                                 </div>
                                 <div class="set-row">
@@ -2977,34 +2977,23 @@
         </div>
     </div>
 
-    <!-- iOS install instructions (desktop fallback) -->
+    <!-- Scan to install the mobile version -->
     <div class="modal-overlay" id="modalIOS">
         <div class="modal-box sm">
             <div class="modal-header">
                 <div>
-                    <h2>Install SmartBooks™ 2023</h2>
-                    <p>Add to your home screen</p>
+                    <h2>Scan to install</h2>
+                    <p>SmartBooks™ 2023 mobile version</p>
                 </div>
                 <button class="modal-close" onclick="window.closeModal('modalIOS')"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <div class="modal-body">
-                <div style="display:flex;flex-direction:column;gap:14px;">
-                    <div style="display:flex;gap:12px;align-items:flex-start;">
-                        <div style="width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;">1</div>
-                        <div style="font-size:13px;line-height:1.5;padding-top:4px;">Tap the <strong>Share</strong> button at the bottom of Safari (the <i class="fa-solid fa-arrow-up-from-bracket"></i> icon).</div>
-                    </div>
-                    <div style="display:flex;gap:12px;align-items:flex-start;">
-                        <div style="width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;">2</div>
-                        <div style="font-size:13px;line-height:1.5;padding-top:4px;">Scroll down and tap <strong>Add to Home Screen</strong> <i class="fa-solid fa-square-plus"></i></div>
-                    </div>
-                    <div style="display:flex;gap:12px;align-items:flex-start;">
-                        <div style="width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;">3</div>
-                        <div style="font-size:13px;line-height:1.5;padding-top:4px;">Tap <strong>Add</strong> in the top-right corner. SmartBooks™ 2023 will appear on your home screen.</div>
-                    </div>
-                </div>
+            <div class="modal-body" style="text-align:center;font-size:13px;line-height:1.5;">
+                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAFoAQAAAABSnlx4AAAChUlEQVR4nO2awW7kMAxDycX8/y9zD6TsZIE9DOBM7anSQ1PkHQhVkCnJFN54/rwDN9100003/SD9AgD6XeMNo6oTml830n0q/QKQ8BKgAFB+JRLr+rqT7sNpknDEQYECRI0s99fPKPly+nX/0wkOQhDBS2F5XMlvpAVSkACSulX0Dyv5Vjr5nTR2UREh5zad8CPJ99F9Kg1JFU7952eC++g+lX4BN/dnQ2JrkiP0UsL30X0qHQdYvo8oRyjbQleWCvo+uk+lnd+8JDFFESJiCJ3h1NNKfged+q1UbwHyCalRuTXBfXSfSnM6E1GU87tsoNJsVoLvo/tU2vMTESJTx2+hlv1h95eLaF7cByFPTfxeZ6bY/nsZ7X5nVJCMpmZhYVwLez64ls7IBAAgiB7EJrX1L/2kkq+mawKLWatjAtP2pMq0/15DJ5Bz8K3ZU87/RfvvpbTLSEZTpASCDr1jzt43rKVFULw4werjQQe+68liump07XYuvXwWEJ9S8tX0CDIvvo+ow/JexDfSfSpd+3lmNmgTWFsG5msNDvfRfSrN6nAwGhw/Y2aYoWzXk3U0Ad7WCzUz9GJeYxGxme5j6cTXPaa8uARTxn16dn4vobMvrvLtd+93oGERe36ymhY0ggsl17N3ADq/V9G3+UlNTXQ7OYFxYO6j+1R67ufTzVdsqex5rnd+9tF9Kn27Hzu7SrrBF7M37v3OIvp2P7b6S6FuVVXfk4Dvo/tUevqTWsO7nVRt1Kq57/PyCZq5OyjIFyKqqqv7nQfoDK/khhOef2tu2nbVfRwtjQlV7pqUZyHGTasNdR9HZz+P/LLz1mgwy3i3P1lEX++f/KySpptuuumm33n+Ap5gPcKVpZFFAAAAAElFTkSuQmCC" alt="QR code for the mobile version" style="width:240px;max-width:100%;border-radius:8px;">
+                <p>Point your phone camera at the code, open the link, then choose <strong>Install app</strong> (Android) or <strong>Share → Add to Home Screen</strong> (iPhone).</p>
+                <p style="word-break:break-all;"><a href="https://lynscodevelopers.github.io/Zawadi-Gift-Hub/Zawadi-Gift-Hub" target="_blank" rel="noopener">https://lynscodevelopers.github.io/Zawadi-Gift-Hub/Zawadi-Gift-Hub</a></p>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-primary btn-block" onclick="window.closeModal('modalIOS')">Got it</button>
+                <button class="btn btn-primary btn-block" onclick="window.closeModal('modalIOS')">Done</button>
             </div>
         </div>
     </div>
@@ -3520,10 +3509,10 @@
                 </button>`).join('');
             $('moreList').innerHTML = rows + binMenuRow() + `
                 <button class="contact-card" style="text-align:left;" onclick="window.triggerPWAInstall();">
-                    <div class="feed-icon"><i class="fa-solid fa-download"></i></div>
+                    <div class="feed-icon"><i class="fa-solid fa-qrcode"></i></div>
                     <div class="contact-body">
-                        <div class="contact-name">Install app</div>
-                        <div class="contact-meta">Add SmartBooks™ 2023 to your home screen</div>
+                        <div class="contact-name">Scan to install</div>
+                        <div class="contact-meta">Get the mobile version on your phone</div>
                     </div>
                     <i class="fa-solid fa-chevron-right" style="color:var(--muted-2);"></i>
                 </button>
@@ -7898,20 +7887,7 @@
 
         (async () => { await registerSW(); })();
 
-        window.triggerPWAInstall = function () {
-            if (isIOS()) { openModal('modalIOS'); return; }
-            if (deferredPrompt) {
-                deferredPrompt.prompt();
-                deferredPrompt.userChoice.then(({ outcome }) => {
-                    deferredPrompt = null;
-                    if (outcome === 'accepted') toast('Installing…', 'ok');
-                });
-            } else if (isStandalone()) {
-                toast('Already installed.', 'ok');
-            } else {
-                toast('Open the browser menu and choose Install app.', '');
-            }
-        };
+        window.triggerPWAInstall = function () { openModal('modalIOS'); };
 
         // ============================================================
         // REFRESH
