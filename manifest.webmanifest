@@ -1,7 +1,7 @@
 {
   "id": "zawadi-gift-hub",
-  "name": "Zawadi Gift Hub",
-  "short_name": "Zawadi",
+  "name": "SmartBooks™ 2023",
+  "short_name": "SmartBooks™",
   "description": "Stock, sales, credit and VAT for Kenyan gift shops",
   "start_url": "./Zawadi-Gift-Hub.html",
   "scope": "./",

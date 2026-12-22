@@ -1,7 +1,7 @@
-// Zawadi Gift Hub service worker.
+// SmartBooks™ 2023 service worker.
 // Keeps the app shell on the phone so it installs as an app and opens offline;
 // everything else is network first, falling back to the last copy when offline.
-const CACHE = 'zawadi-gift-hub-v2';
+const CACHE = 'zawadi-gift-hub-v3';
 const APP_PAGE = './Zawadi-Gift-Hub.html';
 const SHELL = ['./', APP_PAGE, './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
