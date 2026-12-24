@@ -7232,6 +7232,23 @@
         window.profitItemSort = k => { repItemSort = k; profitItemsRefresh(); };
         window.profitItemSearch = v => { repItemQ = v; profitItemsRefresh(); };
 
+        function staffSales(sales) {
+            const by = new Map();
+            sales.forEach(x => {
+                const n = x.soldBy || 'Unknown';
+                const r = by.get(n) || { name: n, count: 0, total: 0, discount: 0, credit: 0, profit: 0, uncosted: 0, modes: {} };
+                r.count++;
+                r.total += x.total;
+                r.discount += Number(x.discount) || 0;
+                r.credit += Math.max(0, x.total - x.initialPaid);
+                const p = saleProfit(x);
+                if (p == null) r.uncosted++; else r.profit += p;
+                (x.payments || []).forEach(m => { r.modes[m.mode] = (r.modes[m.mode] || 0) + m.amount; });
+                by.set(n, r);
+            });
+            return [...by.values()].sort((a, c) => c.total - a.total);
+        }
+
         function renderReports(force) {
             if (!roleCan('canReports')) return;
             const ae = document.activeElement;
@@ -7302,6 +7319,20 @@
                 ${modeRows.length ? `<div style="margin-top:8px;">${rBars(modeRows, 'green')}</div>` : ''}`, 'by payment method');
 
             // top products & categories
+            // staff sales
+            const staff = staffSales(sales);
+            html += rCard('Staff sales', staff.length ? `
+                ${rBars(staff.map(r => ({ name: r.name, value: r.total, sub: `${num(r.count, 0)} sale${r.count === 1 ? '' : 's'} · ${(revenue > 0 ? r.total / revenue * 100 : 0).toFixed(0)}% of sales` })), 'blue')}
+                ${staff.map(r => `
+                    <div class="card-title" style="margin-top:14px;">${esc(r.name)}</div>
+                    ${rKv('Average sale', ksh(r.total / r.count))}
+                    ${Object.entries(r.modes).map(([m, v]) => rKv(`Paid by ${esc(m)}`, ksh(v))).join('')}
+                    ${r.credit > 0.004 ? rKv('Given on credit', ksh(r.credit), 'r') : ''}
+                    ${r.discount > 0 ? rKv('Discounts given', ksh(r.discount)) : ''}
+                    ${roleCan('canSeeCost') ? rKv('Profit on sales', ksh(r.profit), r.profit >= 0 ? 'g' : 'r') : ''}
+                    ${roleCan('canSeeCost') && r.uncosted ? `<div class="set-note">${r.uncosted} sale${r.uncosted === 1 ? '' : 's'} left out of profit: no buying price.</div>` : ''}`).join('')}`
+                : '<div class="empty" style="padding:16px;"><span>No sales in this period</span></div>', b.label);
+
             const prod = new Map(), cat = new Map();
             sales.forEach(s => s.items.forEach(l => {
                 const it = getItem(l.id);
@@ -7396,6 +7427,7 @@
                 <button class="btn" onclick="window.exportCsv('debtors')"><i class="fa-solid fa-file-csv"></i> Debtors</button>
                 <button class="btn" onclick="window.exportCsv('expenses')"><i class="fa-solid fa-file-csv"></i> Expenses</button>
                 <button class="btn" onclick="window.exportCsv('discounts')"><i class="fa-solid fa-file-csv"></i> Discounts</button>
+                <button class="btn" onclick="window.exportCsv('staff')"><i class="fa-solid fa-file-csv"></i> Staff sales</button>
                 <button class="btn" onclick="window.exportCsv('itemprofit')"><i class="fa-solid fa-file-csv"></i> Profit by item</button></div>`, 'CSV files');
 
             setHtml('reportBody', html);
@@ -7431,6 +7463,13 @@
 
         window.exportCsv = kind => {
             const stamp = todayStr();
+            if (kind === 'staff') {
+                const b = rangeBounds(repRange);
+                const see = roleCan('canSeeCost');
+                downloadCsv(`staff-sales-${stamp}.csv`, [['Staff', 'Sales', 'Total sales', 'Average sale', 'Discounts given', 'Given on credit'].concat(see ? ['Profit', 'Sales without buying price'] : [])]
+                    .concat(staffSales(salesBetween(b.from, b.to)).map(r => [r.name, r.count, round2(r.total), round2(r.total / r.count), round2(r.discount), round2(r.credit)].concat(see ? [round2(r.profit), r.uncosted] : []))));
+                return;
+            }
             if (kind === 'itemprofit') {
                 const b = rangeBounds(repRange);
                 const rows = profitByItem(salesBetween(b.from, b.to)).sort((a, c) => (c.profit == null ? -Infinity : c.profit) - (a.profit == null ? -Infinity : a.profit));
