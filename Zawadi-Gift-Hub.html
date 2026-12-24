@@ -6936,7 +6936,7 @@
                         <div class="ci-body">
                             <div class="ci-name">${esc(item.name)}</div>
                             <div class="ci-price ${custom ? 'custom' : ''}">
-                                <span class="ci-price-text" onclick="window.editCartPriceStart(${idx})" title="Tap to change the price (lowest allowed ${ksh(sellFloor(item))})">
+                                <span class="ci-price-text" onclick="window.editCartPriceStart(${idx})" title="Tap to change the price${!hasCost(item) || roleCan('canSeeCost') ? ` (lowest allowed ${ksh(sellFloor(item))})` : ''}">
                                     <span class="${line.price <= 0 ? 'needs-price' : ''}">${ksh(line.price)}</span> <span class="unit-tag">/ ${esc(u.one)}</span>
                                     <i class="fa-solid fa-pen edit-pen"></i>
                                 </span>
@@ -6984,7 +6984,7 @@
             const pct = discountPctEffective();
             const maxD = maxDiscountAmount();
             if (t.discount > maxD + 0.005) {
-                hint.textContent = maxD > 0 ? `Most you can take off is ${ksh(maxD)}. Items cannot sell below their selling price.` : 'No discount allowed. Items cannot sell below their selling price.';
+                hint.textContent = maxD <= 0 ? 'No discount allowed. Items cannot sell below their lowest allowed price.' : roleCan('canSeeCost') ? `Most you can take off is ${ksh(maxD)}. Items cannot sell below their buying price.` : 'This discount is too big. Items cannot sell below their lowest allowed price.';
                 hint.className = 'hint error';
             } else if (t.discount > 0 && pct > maxDiscountPct() + 0.001) {
                 hint.textContent = `You can give up to ${num(maxDiscountPct(), 1)}%. Ask a manager for more.`;
@@ -7014,7 +7014,7 @@
                 const it = getItem(l.id); if (!it) return;
                 const wasBase = Math.abs(l.price - l.base) < 0.001;
                 l.base = priceFor(it, tier);
-                if (wasBase || l.price < l.base) l.price = l.base;
+                if (wasBase || l.price < sellFloor(it)) l.price = l.base;
             });
             renderPOS();
         }
@@ -7045,8 +7045,12 @@
             if (!wrap || !input) return;
             wrap.classList.add('editing'); input.focus(); input.select();
         };
-        // The set selling price (bulk price for bulk customers) is the lowest anyone may sell at.
-        function sellFloor(it) { return it ? priceFor(it, posTier) : 0; }
+        // The buying price is the lowest anyone may sell at. Items with no buying price keep the selling price as the limit.
+        function hasCost(it) { return !!it && it.cost != null && it.cost > 0; }
+        function sellFloor(it) { return !it ? 0 : hasCost(it) ? it.cost : priceFor(it, posTier); }
+        function floorName(it) { return hasCost(it) ? 'buying price' : 'selling price'; }
+        // Only roles that may see buying prices are shown the figure.
+        function floorAmount(it) { return !hasCost(it) || roleCan('canSeeCost') ? ` of ${ksh(sellFloor(it))}` : ''; }
         function maxDiscountAmount() {
             return round2(Math.max(0, cartLines().reduce((a, l) => a + l.qty * Math.max(0, l.price - sellFloor(l.item)), 0)));
         }
@@ -7057,7 +7061,7 @@
             let n = parseFloat(val);
             if (isNaN(n) || n < 0) n = line.price;
             if (n < floor - 0.001) {
-                toast(`${it ? it.name : 'This item'} cannot be sold below its selling price of ${ksh(floor)}.`, 'err');
+                toast(`${it ? it.name : 'This item'} cannot be sold below its ${floorName(it)}${floorAmount(it)}.`, 'err');
                 n = Math.max(line.price, floor);
             }
             line.price = round2(n);
@@ -7136,10 +7140,10 @@
             const bad = lines.find(l => l.price <= 0);
             if (bad) { toast(`Set a price for ${bad.name} first.`, 'err'); return false; }
             const low = lines.find(l => l.price < sellFloor(l.item) - 0.001);
-            if (low) { toast(`${low.name} is below its selling price of ${ksh(sellFloor(low.item))}. Raise the price to continue.`, 'err'); return false; }
+            if (low) { toast(`${low.name} is below its ${floorName(low.item)}${floorAmount(low.item)}. Raise the price to continue.`, 'err'); return false; }
             const maxD = maxDiscountAmount();
             if (posDiscountAmount() > maxD + 0.005) {
-                toast(maxD > 0 ? `The most you can take off is ${ksh(maxD)}, or items would sell below their selling price.` : 'No discount is allowed, because items cannot be sold below their selling price.', 'err');
+                toast(maxD <= 0 ? 'No discount is allowed, because items cannot be sold below their lowest allowed price.' : roleCan('canSeeCost') ? `The most you can take off is ${ksh(maxD)}, or items would sell below their buying price.` : 'This discount is too big. Items cannot sell below their lowest allowed price.', 'err');
                 return false;
             }
             if (!forQuote && !settings.allowNegative) {
