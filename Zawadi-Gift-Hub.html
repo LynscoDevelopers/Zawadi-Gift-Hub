@@ -9739,6 +9739,56 @@
             window.handleBarcodeScan = (code) => report(handleScan(code, 'api'));   // lets the desktop host app push a scanned code in
         })();
     </script>
+<script>
+    // Phone back button: close what is open, then go Home; on Home press twice to exit.
+    (function () {
+        let armed = false, waiting = null, note = null;
+        const $ = id => document.getElementById(id);
+        const shown = id => { const el = $(id); return !!el && el.classList.contains('show'); };
+
+        // Browsers only honour an added history entry after the person has touched the page.
+        function arm() {
+            if (armed) return;
+            clearTimeout(waiting); waiting = null;
+            if (note) note.remove();
+            history.pushState({ backGuard: true }, '');
+            armed = true;
+        }
+        ['click', 'pointerup', 'keydown'].forEach(t => document.addEventListener(t, arm, true));
+        if (history.state && history.state.backGuard) armed = true;   // page was reloaded
+
+        // Returns true if there was something to go back from.
+        function goBack() {
+            if (shown('scanOverlay')) { window.closeScanner(); return true; }
+            if (shown('confirmBackdrop')) { window.closeConfirm(); return true; }
+            const auth = $('authScreen');
+            if (auth && !auth.classList.contains('hidden')) return false;
+            const open = [...document.querySelectorAll('.sheet.show')];
+            if (open.length) {
+                const z = el => Number(getComputedStyle(el).zIndex) || 0;
+                const top = open.reduce((a, b) => z(b) >= z(a) ? b : a);
+                window.closeSheet(top.id);
+                return true;
+            }
+            const home = $('scrHome');
+            if (home && !home.classList.contains('active')) { window.switchTab('home'); return true; }
+            return false;
+        }
+
+        window.addEventListener('popstate', e => {
+            if (e.state && e.state.backGuard) { armed = true; return; }
+            armed = false;
+            if (goBack()) { arm(); return; }
+            // On Home: the next press within 2 seconds leaves the app.
+            note = document.createElement('div');
+            note.setAttribute('role', 'status');
+            note.textContent = 'Press back again to exit';
+            note.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom, 0px));z-index:9999;background:#1f2937;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;white-space:nowrap;pointer-events:none;';
+            document.body.appendChild(note);
+            waiting = setTimeout(arm, 2000);
+        });
+    })();
+    </script>
 </body>
 
 </html>
